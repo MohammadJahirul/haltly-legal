@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "version": 2026122401,
+  "updated": "2026-12-24",
+  "targets": [
+    {
+      "id": "youtube_shorts",
+      "kind": "FEED",
+      "packages": [
+        "com.google.android.youtube"
+      ],
+      "exit": "BACK",
+      "checked": "Shorts tab detector checked on YouTube 19.17.42 in the emulator, 2026-12-24; player ids from open-source blockers, not seen on the real app",
+      "detectors": [
+        {
+          "name": "shorts player",
+          "anyOf": [
+            {
+              "id": "reel_player_page_container",
+              "minHeight": 0.5
+            },
+            {
+              "id": "reel_recycler",
+              "minHeight": 0.5
+            },
+            {
+              "id": "reel_watch_player",
+              "minHeight": 0.5
+            },
+            {
+              "id": "reel_watch_fragment_root",
+              "minHeight": 0.5
+            }
+          ]
+        },
+        {
+          "name": "shorts tab selected",
+          "allOf": [
+            {
+              "id": "pivot_bar",
+              "has": {
+                "cls": "android.widget.Button",
+                "desc": "Shorts",
+                "selected": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instagram_reels",
+      "kind": "FEED",
+      "packages": [
+        "com.instagram.android"
+      ],
+      "exit": "BACK",
+      "checked": "unverified on the real app; ids from open-source blockers updated Dec 2026",
+      "detectors": [
+        {
+          "name": "reels viewer",
+          "anyOf": [
+            {
+              "id": "clips_viewer_view_pager",
+              "minHeight": 0.5
+            },
+            {
+              "id": "clips_viewer_container",
+              "minHeight": 0.5
+            },
+            {
+              "id": "root_clips_layout",
+              "minHeight": 0.5
+            }
+          ]
+        },
+        {
+          "name": "reels tab selected",
+          "allOf": [
+            {
+              "id": "clips_tab",
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "exceptions": [
+        {
+          "name": "reel opened from a chat",
+          "anyOf": [
+            {
+              "id": "reply_bar_container_scroll_view"
+            },
+            {
+              "id": "reply_bar_edittext"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facebook_reels",
+      "kind": "FEED",
+      "packages": [
+        "com.facebook.katana"
+      ],
+      "exit": "BACK",
+      "checked": "unverified on the real app; Facebook hides view ids, so these rely on English labels and layout shape",
+      "detectors": [
+        {
+          "name": "reels tab selected",
+          "anyOf": [
+            {
+              "descStartsWith": "Reels,",
+              "selected": true
+            }
+          ]
+        },
+        {
+          "name": "reels tab content",
+          "anyOf": [
+            {
+              "desc": "Reels tab details"
+            }
+          ]
+        },
+        {
+          "name": "single reel viewer",
+          "anyOf": [
+            {
+              "desc": "Reel details",
+              "minHeight": 0.7
+            }
+          ]
+        },
+        {
+          "name": "full-screen video pager",
+          "allOf": [
+            {
+              "cls": "androidx.recyclerview.widget.RecyclerView",
+              "scrollable": true,
+              "minWidth": 0.9,
+              "minHeight": 0.75,
+              "has": {
+                "cls": "android.widget.Button",
+                "longClickable": true,
+                "minWidth": 0.9,
+                "minHeight": 0.75,
+                "has": {
+                  "cls": "android.view.SurfaceView",
+                  "minWidth": 0.9,
+                  "minHeight": 0.75
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snapchat_spotlight",
+      "kind": "FEED",
+      "packages": [
+        "com.snapchat.android"
+      ],
+      "exit": "BACK",
+      "checked": "unverified on the real app; ids from open-source blockers updated Dec 2026",
+      "detectors": [
+        {
+          "name": "spotlight feed",
+          "anyOf": [
+            {
+              "id": "spotlight_container",
+              "minHeight": 0.5
+            }
+          ]
+        },
+        {
+          "name": "spotlight tab selected",
+          "allOf": [
+            {
+              "id": "ngs_spotlight_icon_container",
+              "selected": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tiktok",
+      "kind": "APP",
+      "packages": [
+        "com.zhiliaoapp.musically",
+        "com.ss.android.ugc.trill",
+        "com.ss.android.ugc.aweme",
+        "com.zhiliaoapp.musically.go"
+      ],
+      "exit": "HOME",
+      "checked": "whole app by package name; not opened on the real app"
+    }
+  ]
+}
